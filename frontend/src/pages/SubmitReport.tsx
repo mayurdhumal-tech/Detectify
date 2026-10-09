@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { reportApi, type SubmitReportRequest } from '../services/reportApi';
 import { AlertCircle, ArrowRight, Building, Link as LinkIcon, Mail, Phone, Image as ImageIcon, Upload } from 'lucide-react';
-import axios from 'axios';
+import { api } from '../services/api';
 
 const reportSchema = z.object({
     companyName: z.string().min(1, 'Company name is required'),
@@ -67,13 +67,7 @@ export const SubmitReport: React.FC = () => {
 
         setIsUploading(true);
         try {
-            const token = localStorage.getItem('token');
-            const response = await axios.post('http://localhost:8080/api/files/upload', formData, {
-                headers: {
-                    'Content-Type': 'multipart/form-data',
-                    'Authorization': `Bearer ${token}`
-                }
-            });
+            const response = await api.post('/api/files/upload', formData);
             
             if (response.data.url) {
                 setValue('evidenceUrl', response.data.url, { shouldValidate: true });
