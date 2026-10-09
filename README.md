@@ -63,7 +63,7 @@ The database uses Flyway for schema migrations. Key tables:
 
 ## Deployment
 - **Frontend:** Can be deployed to Vercel or Netlify via build command `npm run build`.
-- **Backend:** Can be deployed to Render, Railway, or AWS. Configure environment variables for `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, and `JWT_EXPIRATION`.
+- **Backend:** Can be deployed to Render, Railway, or AWS. Configure environment variables for `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, and `JWT_EXPIRATION`. You can automatically seed an admin account by setting `ADMIN_EMAIL` and `ADMIN_PASSWORD` (min 12 chars).
 - **Database:** Deploy PostgreSQL on Neon, Supabase, or Railway.
 
 ## Security & Data Source Policy
