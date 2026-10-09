@@ -1,7 +1,13 @@
 import axios from 'axios';
 
+const baseURL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? undefined : 'http://localhost:8082');
+
+if (import.meta.env.PROD && !baseURL) {
+    throw new Error("CRITICAL: VITE_API_URL environment variable is not set! The app will fail to reach the backend in production.");
+}
+
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8082',
+    baseURL,
     withCredentials: true,
 });
 
