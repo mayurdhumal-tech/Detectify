@@ -1,6 +1,8 @@
 spring:
   application:
     name: fake-company-detector
+  profiles:
+    default: dev
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/fcd_db}
     username: ${DB_USERNAME:postgres}
@@ -23,7 +25,7 @@ spring:
       max-request-size: 5MB
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8082}
   error:
     include-message: always
     include-binding-errors: always

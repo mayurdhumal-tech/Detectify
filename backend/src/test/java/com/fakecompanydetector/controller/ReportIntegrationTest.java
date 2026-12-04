@@ -147,6 +147,6 @@ class ReportIntegrationTest {
                 .header("Authorization", "Bearer " + token1)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isInternalServerError()); // Or whatever handles IllegalArgumentException
+                .andExpect(status().isBadRequest());
     }
 }

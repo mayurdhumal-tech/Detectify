@@ -55,9 +55,9 @@ public class CareersPageAnalyzer implements RiskSignalAnalyzer {
             if (cached.isPresent() && cached.get().getFetchedAt().isAfter(LocalDateTime.now().minusDays(7))) {
                 CacheStatus cacheStatus = cached.get().getStatus();
                 if (cacheStatus == CacheStatus.MATCHED) {
-                    return buildResult(SignalType.POSITIVE, -10, "Job title was found on the official careers page.", "Cached verification.", SignalConfidence.HIGH, "Careers Cache");
+                    return buildResult(SignalType.POSITIVE, -10, "Job title was found on the official careers page.", "{\"cached\":true}", SignalConfidence.HIGH, "Careers Cache");
                 } else if (cacheStatus == CacheStatus.NOT_FOUND) {
-                    return buildResult(SignalType.WARNING, 10, "Job title was not found on the official careers page.", "Cached verification.", SignalConfidence.MEDIUM, "Careers Cache");
+                    return buildResult(SignalType.WARNING, 10, "Job title was not found on the official careers page.", "{\"cached\":true}", SignalConfidence.MEDIUM, "Careers Cache");
                 } else {
                     return buildUnknown("Could not verify careers page (cached result).");
                 }
@@ -104,10 +104,10 @@ public class CareersPageAnalyzer implements RiskSignalAnalyzer {
             // Fuzzy match job title
             if (containsFuzzyMatch(text, jobTitle)) {
                 saveCache(domain, jobTitle, CacheStatus.MATCHED);
-                return buildResult(SignalType.POSITIVE, -10, "Job title was found on the official careers page.", "{\"match\": \"" + ctx.getRequest().getJobTitle() + "\"}", SignalConfidence.HIGH, careersUrl);
+                return buildResult(SignalType.POSITIVE, -10, "Job title was found on the official careers page.", toJsonField("match", ctx.getRequest().getJobTitle()), SignalConfidence.HIGH, careersUrl);
             } else {
                 saveCache(domain, jobTitle, CacheStatus.NOT_FOUND);
-                return buildResult(SignalType.WARNING, 10, "Job title was not found on the official careers page.", "{\"checked\": \"" + careersUrl + "\"}", SignalConfidence.MEDIUM, careersUrl);
+                return buildResult(SignalType.WARNING, 10, "Job title was not found on the official careers page.", toJsonField("checked", careersUrl), SignalConfidence.MEDIUM, careersUrl);
             }
 
         } catch (Exception e) {
@@ -174,6 +174,15 @@ public class CareersPageAnalyzer implements RiskSignalAnalyzer {
             }
         }
         return true; 
+    }
+
+    private String toJsonField(String key, String value) {
+        String escaped = value == null ? "" : value
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r");
+        return "{\"" + key + "\": \"" + escaped + "\"}";
     }
 
     private SignalResult buildResult(SignalType type, int points, String explanation, String evidenceJson, SignalConfidence confidence, String source) {

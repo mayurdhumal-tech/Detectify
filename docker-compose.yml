@@ -31,6 +31,7 @@ services:
       - .env.example
     environment:
       - DB_URL=jdbc:postgresql://postgres:5432/fcd_db
+      - SERVER_PORT=8080
 
   frontend:
     build:

@@ -93,7 +93,7 @@ public class ReportService {
         Report report = reportRepository.findById(reportId)
                 .orElseThrow(() -> new IllegalArgumentException("Report not found"));
 
-        if (report.getUser().getId().equals(userId)) {
+        if (report.getUser() != null && report.getUser().getId().equals(userId)) {
             throw new IllegalArgumentException("Users cannot vote on their own reports");
         }
 
@@ -134,7 +134,7 @@ public class ReportService {
         Report report = reportRepository.findById(reportId)
                 .orElseThrow(() -> new IllegalArgumentException("Report not found"));
 
-        if (report.getUser().getId().equals(userId)) {
+        if (report.getUser() != null && report.getUser().getId().equals(userId)) {
             throw new IllegalArgumentException("You cannot flag your own report");
         }
 

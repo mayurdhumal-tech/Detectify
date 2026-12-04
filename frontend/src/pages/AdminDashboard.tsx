@@ -16,7 +16,7 @@ export const AdminDashboard: React.FC = () => {
     const [mainTab, setMainTab] = useState<'STATISTICS' | 'REPORTS' | 'DISPUTES' | 'USERS' | 'KEYWORDS'>('STATISTICS');
     const [reportTab, setReportTab] = useState<'PENDING' | 'APPROVED' | 'REJECTED'>('PENDING');
 
-    const [newKeyword, setNewKeyword] = useState({ keyword: '', category: 'SCAM_PHRASE', weight: 1, isActive: true });
+    const [newKeyword, setNewKeyword] = useState({ keyword: '', category: 'FEE_DEMAND', weight: 10, isActive: true });
 
     useEffect(() => {
         loadData();
@@ -80,7 +80,7 @@ export const AdminDashboard: React.FC = () => {
         try {
             const data = await adminApi.addKeyword(newKeyword);
             setKeywords([data, ...keywords]);
-            setNewKeyword({ keyword: '', category: 'SCAM_PHRASE', weight: 1, isActive: true });
+            setNewKeyword({ keyword: '', category: 'FEE_DEMAND', weight: 10, isActive: true });
         } catch (err) {
             alert('Failed to add keyword');
         }
@@ -316,14 +316,13 @@ export const AdminDashboard: React.FC = () => {
                                 <div>
                                     <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
                                     <select className="w-full rounded-lg border border-slate-300 py-2 px-3" value={newKeyword.category} onChange={e => setNewKeyword({...newKeyword, category: e.target.value})}>
-                                        <option value="SCAM_PHRASE">Scam Phrase</option>
-                                        <option value="SUSPICIOUS_DOMAIN">Suspicious Domain</option>
-                                        <option value="PAYMENT_REQUEST">Payment Request</option>
+                                        <option value="FEE_DEMAND">Fee Demand</option>
+                                        <option value="PATTERN">Suspicious Pattern</option>
                                     </select>
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-slate-700 mb-1">Weight (Risk Score)</label>
-                                    <input type="number" required min="1" max="100" className="w-full rounded-lg border border-slate-300 py-2 px-3" value={newKeyword.weight} onChange={e => setNewKeyword({...newKeyword, weight: parseInt(e.target.value)})} />
+                                    <input type="number" required min="1" max="100" className="w-full rounded-lg border border-slate-300 py-2 px-3" value={newKeyword.weight} onChange={e => setNewKeyword({...newKeyword, weight: parseInt(e.target.value, 10) || 1})} />
                                 </div>
                                 <button type="submit" className="w-full bg-indigo-600 text-white font-bold py-2 rounded-lg hover:bg-indigo-700">Add Keyword</button>
                             </form>

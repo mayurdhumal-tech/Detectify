@@ -1,5 +1,5 @@
 package com.fakecompanydetector.entity.enums;
 
 public enum DisputeStatus {
-    PENDING, REVIEWED
+    PENDING, REVIEWED, RESOLVED, REJECTED
 }

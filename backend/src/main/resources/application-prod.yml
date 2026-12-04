@@ -11,9 +11,12 @@ spring:
     enabled: true
     baseline-on-migrate: true
 
+server:
+  port: ${SERVER_PORT:8080}
+
 jwt:
   secret: ${JWT_SECRET}
-  expiration: ${JWT_EXPIRATION:900000} # 15 minutes default
+  access-token-expiration: ${JWT_EXPIRATION:900000} # 15 minutes default
   refresh-token-expiration: 604800000 # 7 days
   secure-cookie: true # Ensure cookies are marked as secure in production
 
